@@ -10,6 +10,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:
+    # HA 2026.12+: connection problems log at info level via this subclass
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # Home Assistant < 2026.12
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[assignment,misc]
+
 from .const import DOMAIN, CONF_MODEL, MODEL_MTX88, MODEL_ZONES
 from .helpers import get_zone_links
 from .mtx_client import MTXClient
@@ -180,7 +186,7 @@ class AudacMTXCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
             await self.client.disconnect()
             if self._should_keep_state:
                 return self.data
-            raise UpdateFailed(f"Update timed out after {UPDATE_TIMEOUT}s") from None
+            raise UpdateFailedUnreachable(f"Update timed out after {UPDATE_TIMEOUT}s") from None
 
     async def _fetch_data(self) -> dict[int, dict[str, Any]]:
         try:
@@ -238,7 +244,7 @@ class AudacMTXCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
                             int(self.update_interval.total_seconds()), err)
             if self._should_keep_state:
                 return self.data
-            raise UpdateFailed(f"Connection error: {err}") from err
+            raise UpdateFailedUnreachable(f"Connection error: {err}") from err
         except UpdateFailed:
             raise
         except Exception as err:

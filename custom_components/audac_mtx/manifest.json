@@ -13,11 +13,14 @@
     "@FX6W9WZK"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "documentation": "https://github.com/FX6W9WZK/ha-audac",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/FX6W9WZK/ha-audac/issues",
   "quality_scale": "silver",
   "requirements": [],
-  "version": "3.22.1"
+  "version": "3.22.2"
 }

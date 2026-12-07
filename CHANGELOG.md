@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.22.2
+- Connection errors and timeouts now raise `UpdateFailedUnreachable` (HA 2026.12+): an unreachable device logs once at info level instead of as an error; data errors keep the previous behavior. Older cores fall back to `UpdateFailed`.
+- Manifest declares the new `connectivity` key (`network`)
+- README: installation section and badges are hidden in the Marketplace view (GitHub still shows everything)
+
 ## 3.22.1
 - Marketplace release: README updated for the built-in Home Assistant Marketplace (replaces HACS since HA 2026.11), manifest `categories` key added
 - Verified against HA 2026.11.0 (full test suite green) — no functional changes
